@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Farmácia Municipal de Autazes</title>
+<meta name="description" content="Farmácia Municipal de Autazes: medicamentos essenciais à população, pela Secretaria Municipal de Saúde (SEMSA). Consulte a lista de medicamentos, horário e endereço.">
+<style>
+  :root{
+    --verde:#0f766e; --verde-escuro:#0b5751; --verde-claro:#e6f4f1;
+    --fundo:#f7faf9; --texto:#1f2a2e; --suave:#5b6b70; --borda:#dbe5e3;
+    --alerta:#b45309; --raio:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55}
+  a{color:var(--verde)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-999px}
+  .skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;border-radius:8px;z-index:99}
+
+  /* Cabeçalho */
+  header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--borda)}
+  .topo{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+  .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--texto)}
+  .cruz{width:38px;height:38px;border-radius:10px;background:var(--verde);display:grid;place-items:center;flex:none}
+  .cruz svg{width:22px;height:22px}
+  .marca b{display:block;font-size:1rem;line-height:1.2}
+  .marca small{display:block;color:var(--suave);font-size:.78rem}
+  nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+  nav a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--texto);font-weight:500;font-size:.95rem}
+  nav a:hover,nav a:focus-visible{background:var(--verde-claro);color:var(--verde-escuro)}
+  .menu-btn{display:none;background:none;border:1px solid var(--borda);border-radius:8px;padding:8px 10px;font-size:1rem;cursor:pointer}
+  @media (max-width:820px){
+    .menu-btn{display:block}
+    nav{display:none;position:absolute;left:0;right:0;top:68px;background:#fff;border-bottom:1px solid var(--borda)}
+    nav.aberto{display:block}
+    nav ul{flex-direction:column;padding:8px 20px 16px}
+  }
+
+  /* Botões */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;font-size:1rem}
+  .btn-prim{background:var(--verde);color:#fff}
+  .btn-prim:hover{background:var(--verde-escuro)}
+  .btn-sec{background:#fff;color:var(--verde-escuro);border-color:var(--verde)}
+  .btn-sec:hover{background:var(--verde-claro)}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--verde) 0%,#14928a 100%);color:#fff;padding:64px 0 88px}
+  .hero .selo{display:inline-block;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;font-size:.85rem;margin-bottom:16px}
+  .hero h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;margin:0 0 14px;max-width:760px}
+  .hero p{font-size:1.15rem;max-width:620px;margin:0 0 28px;opacity:.95}
+  .hero .acoes{display:flex;flex-wrap:wrap;gap:12px}
+  .hero .btn-sec{border-color:#fff}
+
+  /* Cartões de informação */
+  .info{margin-top:-52px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:22px;box-shadow:0 6px 20px rgba(15,118,110,.07)}
+  .card h3{margin:0 0 6px;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--verde)}
+  .card p{margin:0;font-size:1.05rem}
+  @media (max-width:820px){.info{grid-template-columns:1fr}}
+
+  section{padding:64px 0}
+  h2{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 10px;line-height:1.2}
+  .sub{color:var(--suave);margin:0 0 28px;max-width:700px}
+
+  /* Como retirar */
+  .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .passo{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:22px}
+  .passo .n{width:34px;height:34px;border-radius:50%;background:var(--verde-claro);color:var(--verde-escuro);display:grid;place-items:center;font-weight:700;margin-bottom:10px}
+  .passo h3{margin:0 0 6px;font-size:1.05rem}
+  .passo p{margin:0;color:var(--suave)}
+  .aviso{margin-top:18px;background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:var(--raio);padding:14px 18px}
+  @media (max-width:820px){.passos{grid-template-columns:1fr}}
+
+  /* Medicamentos */
+  #medicamentos{background:#fff;border-top:1px solid var(--borda);border-bottom:1px solid var(--borda)}
+  .busca{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .busca label{font-weight:600}
+  .busca input{flex:1;min-width:240px;padding:14px 16px;font-size:1rem;border:2px solid var(--borda);border-radius:12px}
+  .busca input:focus{outline:none;border-color:var(--verde)}
+  .contagem{color:var(--suave);font-size:.95rem;margin:0 0 12px}
+  .tabela{border:1px solid var(--borda);border-radius:var(--raio);overflow:hidden}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--borda);vertical-align:top}
+  th{background:var(--verde-claro);color:var(--verde-escuro);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0}
+  td.qtd,th.qtd{text-align:right;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafcfb}
+  .rolagem{max-height:560px;overflow:auto}
+  .vazio{padding:24px;text-align:center;color:var(--suave)}
+  .nota-estoque{font-size:.9rem;color:var(--suave);margin-top:12px}
+
+  /* Nota técnica */
+  .destaque{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center;background:var(--verde-claro);border-radius:var(--raio);padding:32px}
+  .destaque h2{font-size:1.4rem}
+  @media (max-width:820px){.destaque{grid-template-columns:1fr}}
+
+  /* Sobre */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .pessoas{display:grid;gap:12px}
+  .pessoa{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:18px}
+  .pessoa b{display:block}
+  .pessoa span{color:var(--suave);font-size:.95rem}
+  @media (max-width:820px){.duas{grid-template-columns:1fr}}
+
+  /* Contato */
+  .contato{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+  .contato dl{margin:0}
+  .contato dt{font-weight:700;color:var(--verde);margin-top:14px}
+  .contato dd{margin:2px 0 0}
+  .mapa{border:0;width:100%;min-height:320px;border-radius:var(--raio)}
+  @media (max-width:820px){.contato{grid-template-columns:1fr}}
+
+  footer{background:#0b2b29;color:#cfe3e0;padding:36px 0 90px;font-size:.95rem}
+  footer a{color:#fff}
+  .rodape{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+
+  .whats-flutuante{position:fixed;right:18px;bottom:18px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  :focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header>
+  <div class="wrap topo">
+    <a class="marca" href="#inicio">
+      <span class="cruz" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>
+      <span><b>Farmácia Municipal de Autazes</b><small>Secretaria Municipal de Saúde (SEMSA)</small></span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#como-retirar">Como retirar</a></li>
+        <li><a href="#medicamentos">Medicamentos</a></li>
+        <li><a href="#sobre">Sobre nós</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <div class="hero" id="inicio">
+    <div class="wrap">
+      <span class="selo">Prefeitura de Autazes · SEMSA</span>
+      <h1>Medicamentos e cuidado farmacêutico para a população de Autazes</h1>
+      <p>Acesso a medicamentos e serviços farmacêuticos para os moradores do município.</p>
+      <div class="acoes">
+        <a class="btn btn-sec" href="#medicamentos">Ver medicamentos disponíveis</a>
+        <a class="btn btn-prim" style="background:#fff;color:var(--verde-escuro)" href="https://wa.me/5592991135852" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap info" aria-label="Informações rápidas">
+    <div class="card"><h3>Horário</h3><p>Segunda a sexta, das 7h30 às 16h</p></div>
+    <div class="card"><h3>Endereço</h3><p>Av. 20 de Dezembro, nº 515, Centro, Autazes - AM, 69240-000</p></div>
+    <div class="card"><h3>Telefone e WhatsApp</h3><p><a href="tel:+5592991135852">(92) 99113-5852</a></p></div>
+  </div>
+
+  <section id="como-retirar">
+    <div class="wrap">
+      <h2>Como retirar seu medicamento</h2>
+      <p class="sub">Os medicamentos são entregues na Farmácia Básica Municipal, na Central de Abastecimento Farmacêutico.</p>
+      <div class="passos">
+        <div class="passo"><div class="n">1</div><h3>Receita válida</h3><p>Traga a receita em 2 vias.</p></div>
+        <div class="passo"><div class="n">2</div><h3>Cartão do SUS</h3><p>Apresente o Cartão Nacional de Saúde (cartão SUS).</p></div>
+        <div class="passo"><div class="n">3</div><h3>Documento com foto</h3><p>Obrigatório para medicamentos de controle especial.</p></div>
+      </div>
+      <div class="aviso"><b>Outra pessoa pode retirar por você.</b> Para medicamentos de controle especial, ela precisa levar documento oficial com foto e o Cartão do SUS de quem tem a receita.</div>
+    </div>
+  </section>
+
+  <section id="medicamentos">
+    <div class="wrap">
+      <h2>Medicamentos disponíveis</h2>
+      <p class="sub">Procure pelo nome do medicamento para ver a quantidade disponível na farmácia.</p>
+      <div class="busca">
+        <label for="q">Buscar medicamento</label>
+        <input id="q" type="search" placeholder="Ex.: dipirona, insulina, losartana" autocomplete="off">
+      </div>
+      <p class="contagem" id="contagem" aria-live="polite"></p>
+      <div class="tabela rolagem">
+        <table>
+          <thead><tr><th scope="col">Medicamento</th><th scope="col" class="qtd">Quantidade disponível</th></tr></thead>
+          <tbody id="lista"></tbody>
+        </table>
+        <div class="vazio" id="vazio" hidden>Nenhum medicamento encontrado com esse nome. Fale com a farmácia pelo WhatsApp para confirmar.</div>
+      </div>
+      <p class="nota-estoque">Estoque conforme a lista do site em 20/12/2026. A disponibilidade pode mudar; em caso de dúvida, confirme com a farmácia antes de ir.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="destaque">
+        <div>
+          <h2>Nota Técnica nº 001/2026 – SEMSA/GAB/CPMA</h2>
+          <p>A Secretaria Municipal de Saúde publicou a nota que padroniza a prescrição de medicamentos sujeitos a controle especial no município, para orientar os médicos da rede, aumentar a segurança do paciente e garantir a rastreabilidade das receitas.</p>
+        </div>
+        <div><a class="btn btn-prim" href="https://www.farmaciamunicipaldeautazes.com/_files/ugd/38f331_70eb516a000c4539875178d9b433d816.pdf" target="_blank" rel="noopener">Baixar a nota técnica (PDF)</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" style="padding-top:0">
+    <div class="wrap duas">
+      <div>
+        <h2>Sobre a Farmácia Municipal</h2>
+        <p>A Farmácia Municipal de Autazes é dedicada a fornecer medicamentos essenciais para a população local.</p>
+        <p>Nossa missão é garantir o acesso equitativo a medicamentos de qualidade, promovendo a saúde e o bem-estar da comunidade.</p>
+        <p>A farmácia atua em parceria com instituições que ajudam a ampliar o acesso da comunidade a medicamentos e cuidados de saúde. Se a sua instituição quer trabalhar com a farmácia, entre em contato.</p>
+      </div>
+      <div class="pessoas">
+        <div class="pessoa"><b>Ráiner Figueiredo</b><span>Secretário Municipal de Saúde</span></div>
+        <div class="pessoa"><b>Thomé Neto</b><span>Prefeito de Autazes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" style="background:#fff;border-top:1px solid var(--borda)">
+    <div class="wrap contato">
+      <div>
+        <h2>Contato</h2>
+        <dl>
+          <dt>Endereço</dt><dd>Av. 20 de Dezembro, nº 515, Centro, Autazes - AM, 69240-000</dd>
+          <dt>Telefone e WhatsApp</dt><dd><a href="tel:+5592991135852">(92) 99113-5852</a></dd>
+          <dt>Horário</dt><dd>Segunda a sexta, das 7h30 às 16h</dd>
+        </dl>
+        <p style="margin-top:22px"><a class="btn btn-prim" href="https://wa.me/5592991135852" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+      </div>
+      <iframe class="mapa" title="Mapa da Farmácia Municipal de Autazes" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Av.+20+de+Dezembro,+515,+Centro,+Autazes+-+AM,+69240-000&output=embed"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap rodape">
+    <div>
+      <b>Farmácia Municipal de Autazes</b><br>
+      Prefeitura de Autazes · Secretaria Municipal de Saúde (SEMSA)<br>
+      © 2026 por Weslley Barbosa · WB soluções tecnológicas
+    </div>
+    <div>
+      <a href="https://www.instagram.com/prefeituramunicipaldeautazes" target="_blank" rel="noopener">Instagram da Prefeitura</a><br>
+      <a href="https://www.facebook.com/profile.php?id=61571528364061" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-prim whats-flutuante" href="https://wa.me/5592991135852" target="_blank" rel="noopener" aria-label="Falar com a farmácia no WhatsApp">WhatsApp</a>
+
+<script>
+  const DADOS = [["PREGABALINA 150 MG COMPRIMIDO", 600], ["LEVOMEPROMAZINA 100 MG COMPRIMIDO", 300], ["QUETIAPINA 100 MG COMPRIMIDO", 500], ["FLUOXETINA, CLORIDRATO 20 MG COMPRIMIDO", 870], ["FENOBARBITAL 100 MG COMPRIMIDO", 900], ["CARBAMAZEPINA 200 MG COMPRIMIDO", 1590], ["AMITRIPTILINA, CLORIDRATO 25 MG COMPRIMIDO", 850], ["BIPERIDENO 2 MG COMPRIMIDO", 500], ["TRAZODONA, CLORIDRATO 150 MG LIBERAÇÃO PROLONGADA COMPRIMIDO", 60], ["TRAZODONA, CLORIDRATO 50 MG COMPRIMIDO", 60], ["CALCIO+MAGNESIO+VITAMINA D+VITAMINA K (SUPLEMENTO ALIMENTAR) COMPRIMIDO", 3000], ["CARBONATO DE CALCIO + VITAMINA D 500 MG/400 UI COMPRIMIDO", 24000], ["SULFADIAZINA DE PRATA 1% CREME", 50], ["NITRATO DE MICONAZOL 20 MG/G CREME DERMATOLÓGICO", 100], ["NISTATINA 25.000 UI/G CREME VAGINAL", 150], ["NISTATINA+ÓXIDO DE ZINCO 100.000 UI/G+200 MG/G POMADA", 50], ["NEOMICINA 5 MG/G+BACITRACINA 250 UI/G POMADA", 150], ["RETINOL 1000 UI/G+COLECALCIFEROL 40 UI/G+ ÓXIDO DE ZINCO 100 MG/G POMADA", 50], ["COLAGENASE 0,6 UI/G", 20], ["NITRATO DE MICONAZOL 20 MG/G CREME VAGINAL", 200], ["DEXAMETASONA 1 MG CREME DERMATOLÓGICO", 149], ["CETOCONAZOL 2% CREME DERMATOLÓGICO", 100], ["CETOCONAZOL SHAMPOO", 10], ["DEXCLORFENIRAMINA, MALEATO 0,4 MG/ML SOLUÇÃO ORAL", 146], ["PERMETRINA 50 MG/ML (5%) LOÇÃO", 50], ["LORATADINA 1 MG/ML XAROPE", 212], ["IPRATRÓPIO, BROMETO 0,25 MG/ML", 100], ["IBUPROFENO 50 MG/ML SUSPENSÃO GOTAS", 300], ["OLEO GIRASSOL SPRAY", 35], ["VITAMINAS DO COMPLEXO B, B1, B2, B3, B6 GOTAS", 200], ["AMBROXOL 30 MG/ML XAROPE", 200], ["AMBROXOL 15 MG/ML XAROPE", 200], ["ACEBROFILINA 10 MG/ML XAROPE", 200], ["HIDRÓXIDO DE ALUMINIO SOLUÇÃO", 200], ["ONDANSETRONA 4 MG COMPRIMIDO", 200], ["SULFATO FERROSO 40 MG COMPRIMIDO", 10200], ["OMEPRAZOL 20 MG CÁPSULA", 6720], ["NIMESULIDA 100 MG COMPRIMIDO", 1800], ["ACIDO ASCÓRBICO 500 MG COMPRIMIDO", 2000], ["METRONIDAZOL 250 MG COMPRIMIDO", 4000], ["CETOCONAZOL 200 MG COMPRIMIDO", 500], ["IBUPROFENO 600 MG COMPRIMIDO", 7720], ["ACICLOVIR 200 MG COMPRIMIDO", 250], ["METOPROLOL, SUCCINATO 100 MG COMPRIMIDO", 570], ["METFORMINA, CLORIDRATO 500 MG COMPRIMIDO", 4500], ["SINVASTATINA 20 MG COMPRIMIDO", 7500], ["CARVEDILOL 12,5 MG COMPRIMIDO", 570], ["CLONAZEPAM 2 MG COMPRIMIDO", 1830], ["OLANZAPINA 10 MG COMPRIMIDO", 990], ["CARBAMAZEPINA 400 MG COMPRIMIDO", 300], ["PREGABALINA 75 MG COMPRIMIDO", 720], ["FENOBARBITAL 40 MG/ML", 101], ["SAIS DE REIDRATAÇÃO ORAL 27,9 G", 400], ["PARACETAMOL 500 MG COMPRIMIDO", 7000], ["CEFALEXINA 500 MG COMPRIMIDO", 3200], ["AMOXICILINA 500 MG COMPRIMIDO", 4200], ["GLIMEPIRIDA 2 MG", 850], ["NITROFURANTOÍNA 100 MG COMPRIMIDO", 1420], ["CLORIDRATO DE CIPROFLOXACINO+DEXAMETAZONA 3,5 MG/ML+1 MG/ML SOLUÇÃO OFTÁLMICA", 50], ["SIMETICONA 75 MG/ML", 100], ["ACETILCISTEÍNA 40 MG/ML XAROPE", 240], ["HALOPERIDOL 2 MG/ML GOTAS ORAL", 30], ["ACIDO VALPROICO (VALPROATO DE SODIO) 500 MG CAPSULA", 3050], ["VALPROATO DE SÓDIO 50 MG/ML XAROPE", 118], ["DIVALPROATO DE SÓDIO 250 MG COMPRIMIDO", 455], ["PERICIAZINA 10MG/ML (1%)", 3], ["PERICIAZINA 40 MG/ML (4%)", 5], ["PAROXETINA, CLORIDRATO 15 MG COMPRIMIDO", 20], ["RISPERIDONA 2 MG COMPRIMIDO", 4680], ["QUETIAPINA 25 MG COMPRIMIDO DE LIBERAÇAO PROLONGADA", 680], ["BUPROPIONA, CLORIDRATO 300 MG COMPRIMIDO DE LIBERAÇÃO PROLONGADA", 120], ["ARIPIPRAZOL 10 MG COMPRIMIDO", 90], ["CARBAMAZEPINA 20 MG/ML SOLUÇÃO ORAL", 33], ["DIVALPROATO DE SÓDIO 500 MG COMPRIMIDO", 1480], ["IMIPRAMINA 25 MG COMPRIMIDO", 120], ["RISPERIDONA 1 MG COMPRIMIDO", 1750], ["OLANZAPINA 5 MG COMPRIMIDO", 1290], ["HALOPERIDOL 1 MG COMPRIMIDO", 765], ["SERTRALINA, CLORIDRATO 50 MG COMPRIMIDO", 1060], ["PAROXETINA, CLORIDRATO 10 MG COMPRIMIDO", 1370], ["HALOPERIDOL 5 MG COMPRIMIDO", 1270], ["PARACETAMOL+CODEÍNA 500/30 MG COMPRIMIDO", 1128], ["LEVOMEPROMAZINA 25 MG COMPRIMIDO", 40], ["FENITOÍNA 100 MG COMPRIMIDO", 1280], ["SUCCINATO DE DESVENLAFAXINA MONOIDRATADO 100 MG COMPRIMIDO", 476], ["SUCCINATO DE DESVENLAFAXINA MONOIDRATADO 50 MG COMPRIMIDO", 230], ["OXALATO DE ESCITALOPRAM 20 MG COMPRIMIDO", 330], ["CITALOPRAM 20 MG COMPRIMIDO", 720], ["DIAZEPAM 10 MG COMPRIMIDO", 2250], ["DIAZEPAM 5 MG COMPRIMIDO", 1270], ["MIRTAZAPINA 15 MG COMPRIMIDO", 60], ["CLONAZEPAM 0,5 MG COMPRIMIDO", 3210], ["METILFENIDATO 10 MG COMPRIMIDO", 360], ["CLONAZEPAM 2,5 MG/ML SOLUÇÃO", 230], ["BROMOPRIDA 4MG/ML GOTAS", 30], ["ÓLEO MINERAL 100%", 20], ["SULFATO FERROSO (SUPLEMENTO ALIMENTAR EM SOLUÇÃO)", 36], ["SECNIDAZOL 1000 MG COMPRIMIDO", 1000], ["NIFEDIPINO 10 MG COMPRIMIDO", 1500], ["FLUCONAZOL 150 MG CÁPSULA", 3400], ["ESPIRONOLACTONA 50 MG COMPRIMIDO", 900], ["ENALAPRIL 20 MG COMPRIMIDO", 2500], ["ENALAPRIL 10 MG COMPRIMIDO", 4710], ["CARVEDILOL 25 MG COMPRIMIDO", 280], ["ANLODIPINO, BESILATO 5 MG COMPRIMIDO", 10680], ["LORATADINA 10 MG COMPRIMIDO", 5000], ["LOSARTANA POTÁSSICA 50 MG COMPRIMIDO", 18000], ["IBUPROFENO 300 MG COMPRIMIDO", 10140], ["DICLOFENACO POTÁSSICO 50 MG COMPRIMIDO", 1200], ["CLINDAMICINA 300 MG CÁPSULA", 480], ["LOPERAMIDA 2 MG COMPRIMIDO", 1200], ["ATENOLOL 50 MG COMPRIMIDO", 4500], ["BROMETO DE IPRATRÓPIO 0,25 MG/ML SOLUÇÃO PARA INALAÇÃO", 60], ["CLORIDRATO DE NAFAZOLINA 0,5 MG/ML SOLUÇÃO GOTAS", 70], ["SULFAMETOXAZOL+TRIMETOPRIMA 200MG/5ML+40MG/5ML SUSPENÇÃO", 200], ["NISTATINA 100.000 UI/ML SUSPENÇÃO", 50], ["AZITROMICINA 200MG/5ML SUSPENÇÃO", 51], ["AMOXICILINA SUSPENSÃO 250 MG/5 ML", 200], ["DEXAMETAZONA 0,1 MG/ML ELIXIR", 200], ["ALBENDAZOL 400 MG COMPRIMIDO MASTIGÁVEL", 4500], ["PARACETAMOL 200 MG/ML SOLUÇÃO ORAL", 400], ["PREDNISOLONA 3 MG/ML SOLUÇÃO ORAL", 150], ["POLIMIXINA B + NEOMICINA + FLUOCINOLONA + LIDOCAÍNA 10.000 UI + 3,5 + 0,25 + 20 MG/ML SOLUÇÃO OTOLÓGICA", 50], ["SAIS PARA REIDRATAÇÃO ORAL, ORAL, REIDRATAÇÃO, PÓ, SACHÊ", 144], ["POLIHEXANIDA, 0,1%, GEL", 20], ["PASTA DÁGUA (MENTOL)", 7], ["DEXCLORFENIRAMINA, MALEATO 2 MG COMPRIMIDO", 2800], ["GLIBENCLAMIDA 5 MG COMPRIMIDO", 7500], ["ÓLEO DE GIRASSOL", 12], ["LIDOCAÍNA, CLORIDRATO 20 MG/G GEL", 125], ["ESCITALOPRAM, OXALATO 10 MG COMPRIMIDO", 1830], ["ESCITALOPRAM, OXALATO 20 MG/ML SOLUÇÃO ORAL", 10], ["FLUOXETINA, CLORIDRATO 20 MG/ML SOLUÇÃO ORAL", 3], ["PAROXETINA, CLORIDRATO 20 MG COMPRIMIDO", 1890], ["CLORPROMAZINA, CLORIDRATO 100 MG COMPRIMIDO", 140], ["PREDNISONA 20 MG COMPRIMIDO", 5000], ["METILDOPA 500 MG COMPRIMIDO", 470], ["BUPROPIONA, CLORIDRATO 150 MG CÁPSULA DURA DE LIBERAÇÃO PROLONGADA", 120], ["ACETILCISTEÍNA 20 MG/ML XAROPE", 240], ["ÁCIDO ASCÓRBICO 200 MG/ML SOLUÇÃO ORAL", 68], ["AMOXICILINA + CLAVULANATO DE POTÁSSIO 500 MG + 125 MG COMPRIMIDO", 420], ["PERMETRINA 10 MG/ML (1%) LOÇÃO", 40], ["CLORETO DE SÓDIO 0,9 % SOLUÇÃO NASAL", 47], ["ALBENDAZOL 40 MG/ML SUSPENSÃO ORAL", 200], ["DIPIRONA SÓDICA 500 MG/ML SOLUÇÃO ORAL", 300], ["ESPIRONOLACTONA 25 MG COMPRIMIDO", 300], ["ATENOLOL 25 MG COMPRIMIDO", 7200], ["CARBONATO DE LÍTIO 300 MG COMPRIMIDO", 830], ["TOPIRAMATO 50 MG COMPRIMIDO", 510], ["BUPROPIONA, CLORIDRATO 150 MG COMPRIMIDO DE LIBERAÇÃO PROLONGADA", 90], ["ACICLOVIR 5 % CREME 10 G", 50], ["AMOXICILINA + CLAVULANATO DE POTÁSSIO 80 MG + 11,5 MG/ML SUSPENSÃO ORAL 70 ML", 15], ["BENZOATO DE BENZILA 250 MG/ML EMULSÃO TÓPICA", 95], ["ACIDO ASCÓRBICO 200 MG/ML SOLUÇÃO ORAL", 96], ["CEFALEXINA 25 MG/ML SUSPENSÃO ORAL", 208], ["ACIDO ACETILSALICILICO 100 MG COMPRIMIDO", 30000], ["INSULINA HUMANA REGULAR 100 UI/ML SOLUÇÃO INJETÁVEL", 1045], ["INSULINA HUMANA NPH 100 UI/ML SOLUÇÃO INJETÁVEL", 1885], ["DIPIRONA SÓDICA 500 MG COMPRIMIDO", 18000], ["ALPRAZOLAM 2 MG COMPRIMIDO", 150], ["CARBONATO DE CALCIO (CÁLCIO ELEMENTAR) 500 MG COMPRIMIDO", 36000], ["ZOLPIDEM, HEMITARTARATO 10 MG COMPRIMIDO", 630], ["VITAMINAS DO COMPLEXO B, B1, B2, B3, B6 COMPRIMIDO", 5000], ["TOPIRAMATO 25 MG COMPRIMIDO", 1104], ["SULFAMETOXAZOL + TRIMETOPRIMA 400 + 80 MG COMPRIMIDO", 3000], ["SINVASTATINA 40 MG COMPRIMIDO", 4500], ["RISPERIDONA 3 MG COMPRIMIDO", 3770], ["RISPERIDONA 1 MG/ML SOLUÇAO ORAL", 35], ["QUETIAPINA 200 MG COMPRIMIDO DE LIBERAÇAO PROLONGADA", 720], ["PROPRANOLOL, CLORIDRATO 40 MG COMPRIMIDO", 7500], ["PREDNISONA 5 MG COMPRIMIDO", 360], ["PARACETAMOL 750 MG COMPRIMIDO", 7000], ["OXIDO DE ZINCO + COLECALCIFEROL + RETINOL 100+ 1000+ 400 MG + UI/G POMADA", 8], ["NIFEDIPINO 20 MG COMPRIMIDO", 3210], ["NAFAZOLINA + BENZALCONIO 0,5 + 0,1 MG/ML SOLUÇÃO NASAL", 32], ["METRONIDAZOL 400 MG COMPRIMIDO", 2250], ["METILDOPA 250 MG COMPRIMIDO", 1320], ["METFORMINA, CLORIDRATO 850 MG COMPRIMIDO", 30000], ["IVERMECTINA 6 MG COMPRIMIDO", 1600], ["ISOSSORBIDA, DINITRATO 10 MG COMPRIMIDO", 180], ["HIDROCLOROTIAZIDA 25MG COMPRIMIDO", 12000], ["FUROSEMIDA 40 MG COMPRIMIDO", 3520], ["FOSFATO DE SODIO MONOBASICO + FOSFATO DE SODIO DIBASICO 16 + 6 % ENEMA", 6], ["DICLOFENACO SODICO 50 MG COMPRIMIDO", 8000], ["CIPROFLOXACINO, CLORIDRATO 500 MG COMPRIMIDO", 4480], ["CAPTOPRIL 25 MG COMPRIMIDO", 4500], ["AZITROMICINA 500 MG COMPRIMIDO", 1000], ["ANLODIPINO, BESILATO 10 MG COMPRIMIDO", 5000], ["AMPICILINA 500 MG CAPSULA", 1000], ["AMOXICILINA + CLAVULANATO DE POTÁSSIO 875 MG + 125 MG COMPRIMIDO", 850], ["AMITRIPTILINA, CLORIDRATO 75 MG COMPRIMIDO", 1331], ["ALPRAZOLAM 0,5 MG COMPRIMIDO", 510], ["ACIDO FOLICO 5 MG COMPRIMIDO", 3800], ["ACIDO VALPROICO (VALPROATO DE SODIO) 250 MG CAPSULA", 800], ["ACEBROFILINA 5 MG/ML XAROPE", 128]];
+  const lista = document.getElementById('lista');
+  const vazio = document.getElementById('vazio');
+  const contagem = document.getElementById('contagem');
+  const q = document.getElementById('q');
+  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const fmt = n => n.toLocaleString('pt-BR');
+  const itens = DADOS.map(([nome,qtd]) => ({nome, qtd, chave: norm(nome)}))
+                     .sort((a,b) => a.chave.localeCompare(b.chave));
+  function mostrar(){
+    const termo = norm(q.value.trim());
+    const achados = termo ? itens.filter(i => i.chave.includes(termo)) : itens;
+    lista.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    for (const i of achados){
+      const tr = document.createElement('tr');
+      const td1 = document.createElement('td'); td1.textContent = i.nome;
+      const td2 = document.createElement('td'); td2.className = 'qtd';
+      td2.textContent = fmt(i.qtd);
+      tr.append(td1, td2); frag.append(tr);
+    }
+    lista.append(frag);
+    vazio.hidden = achados.length > 0;
+    contagem.textContent = termo
+      ? `${achados.length} de ${itens.length} medicamentos encontrados`
+      : `${itens.length} medicamentos na lista`;
+  }
+  q.addEventListener('input', mostrar);
+  mostrar();
+
+  const btn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('menu');
+  btn.addEventListener('click', () => {
+    const aberto = nav.classList.toggle('aberto');
+    btn.setAttribute('aria-expanded', aberto);
+  });
+  nav.addEventListener('click', e => { if (e.target.tagName === 'A') { nav.classList.remove('aberto'); btn.setAttribute('aria-expanded', false); } });
+</script>
+</body>
+</html>
